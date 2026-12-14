@@ -1,0 +1,35 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="/styles/style.css" />
+  </head>
+  <body>
+    <main class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>Welcome!</h1>
+          <p>Join the conversation and connect with others.</p>
+        </div>
+
+        <form action="/login" method="POST" class="login-form">
+          <label for="username">Your username</label>
+
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username..."
+            required
+            autocomplete="username"
+            maxlength="20"
+          />
+
+          <span class="form-error"> <%= errorMessage || "" %> </span>
+
+          <button type="submit">Join chat</button>
+        </form>
+
+        <p class="login-footer">Simple conversations, all in one place.</p>
+      </div>
+    </main>
+  </body>
+</html>
