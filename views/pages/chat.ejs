@@ -1,0 +1,58 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="/styles/style.css" />
+    </head>
+    <body>
+        <main>
+            <h1>My messages chat</h1>
+            <div class="chat-wrapper">
+                <div class="chats-availables-wrapper">
+                    <h2>Chats</h2>
+                    <ul class="chats-list">
+                        <li class="chat-item active">
+                            <div class="chat-avatar">
+                                <span>GC</span>
+                            </div>
+
+                             <div class="chat-info">
+                                <div class="chat-info__header">
+                                <p class="chat-name">Group Chat</p>
+                                <span class="chat-time">10:45 AM</span>
+                            </div>
+
+                            <p class="chat-preview">
+                             Hey! How are you doing?
+                            </p>
+                            </div>
+                         </li>
+                    </ul>
+                </div>   
+                <div class="messages-wrapper">
+                    <header>
+                        <p class="header__author"><%= currentUser %> <span>(You)</span></p>
+                    </header>
+                    <div class="messages-container">
+                        <% messages.forEach((message) => { %>
+                            <article class="individual-message-container <%= message.user === currentUser ? 'my-message' : 'received-message' %>">
+                                <div class="message-info">
+                                    <p class="message-user"><%= message.user %></p>
+                                    <p class="message-date"><%= formatMessageDate(message.added) %></p>
+                                </div>
+                                <p class="message-text"><%= message.text %></p>
+                            </article>
+                        <% }) %>
+                     </div> 
+                     <div class="form-container">
+                        <form action="">
+                            <input type="text" placeholder="Type a message...">
+                            <button type="submit" aria-label="Send message">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-send"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M10 14l11 -11" /><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></svg>
+                            </button>
+                        </form>
+                     </div>
+                </div>
+            </div>
+        </main>
+    </body>
+    </html>
+    
