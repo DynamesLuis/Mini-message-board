@@ -54,4 +54,5 @@ function getSession(req, res) {
 
 module.exports = {
   createSession,
+  getSession
 };
