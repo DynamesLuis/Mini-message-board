@@ -36,8 +36,23 @@ const isUsernameTaken = (username) => {
   return users.some((user) => user.username === username);
 };
 
+const getUserByUsername = (username) => {
+  if (typeof username !== "string") {
+    throw new Error("Username must be a string");
+  }
+
+  if (!username?.trim()) {
+    throw new Error("Username must not be empty");
+  }
+
+  const userFound = users.find((user) => user.username === username.trim());
+  if (!userFound) return null;
+  return userFound;
+};
+
 module.exports = {
   createUser,
   getUserById,
   isUsernameTaken,
+  getUserByUsername,
 };
