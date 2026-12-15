@@ -8,7 +8,8 @@ function createNewUser(req, res) {
     res.status(201).json({ message: "User created", user: newUser });
   } catch (error) {
     switch (error.message) {
-      case "Username must be a string" || "Username must not be empty":
+      case "Username must not be empty":
+      case "Username must be a string":
         res.status(400).json({ message: error.message });
         break;
       case "Username already taken":
