@@ -1,6 +1,6 @@
 const { getUserById } = require("../models/user");
 
-function auth(req, res, next) {
+function authMiddleware(req, res, next) {
   const userId = req.session.userId;
   if (!userId) {
     res.redirect("/");
@@ -11,7 +11,8 @@ function auth(req, res, next) {
     res.redirect("/");
     return;
   }
+  req.user = userFound;
   next();
 }
 
-module.exports = auth;
+module.exports = authMiddleware;
