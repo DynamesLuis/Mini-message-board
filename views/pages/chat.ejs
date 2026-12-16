@@ -35,7 +35,7 @@
                         <% messages.forEach((message) => { %>
                             <article class="individual-message-container <%= message.user === currentUser ? 'my-message' : 'received-message' %>">
                                 <div class="message-info">
-                                    <p class="message-user"><%= message.user %></p>
+                                    <p class="message-user"><%= message.username %></p>
                                     <p class="message-date"><%= formatMessageDate(message.added) %></p>
                                 </div>
                                 <p class="message-text"><%= message.text %></p>
