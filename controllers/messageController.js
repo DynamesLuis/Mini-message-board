@@ -5,7 +5,8 @@ function createNewMessage(req, res) {
   const userI = req.user.id;
   try {
     const message = createMessage(text, userI);
-    res.status(201).json({ message: "Message created", newMessage: message });
+    const newMessage = { ...message, username: req.user.username };
+    res.status(201).json({ message: "Message created", newMessage: newMessage });
   } catch (error) {
     switch (error.message) {
       case "Text must be a string":
