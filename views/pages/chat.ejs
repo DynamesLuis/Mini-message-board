@@ -1,10 +1,10 @@
 <html>
     <head>
         <link rel="stylesheet" href="/styles/style.css" />
-        <script src="/scripts/message.js" defer></script>
+        <script type="module" src="/scripts/message.js" defer></script>
     </head>
     <body>
-        <main>
+        <main data-current-user="<%= currentUser %>">
             <h1>My messages chat</h1>
             <div class="chat-wrapper">
                 <div class="chats-availables-wrapper">
@@ -34,7 +34,7 @@
                     </header>
                     <div class="messages-container">
                         <% messages.forEach((message) => { %>
-                            <article class="individual-message-container <%= message.user === currentUser ? 'my-message' : 'received-message' %>">
+                            <article class="individual-message-container <%= message.username === currentUser ? 'my-message' : 'received-message' %>">
                                 <div class="message-info">
                                     <p class="message-user"><%= message.username %></p>
                                     <p class="message-date"><%= formatMessageDate(message.added) %></p>

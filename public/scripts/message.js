@@ -1,4 +1,8 @@
+import { createMessageElement } from "./components/createMessajeElement.js";
 const $messageForm = document.querySelector(".chat-form");
+const $messageInput = document.querySelector(".chat-form #text-input");
+const $messageContainer = document.querySelector(".messages-container");
+
 $messageForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
@@ -25,9 +29,12 @@ function saveMessage(messageData) {
       return data;
     })
     .then((data) => {
-      console.log(data);
+      const newMessage = data.newMessage;
+      const $msgElement = createMessageElement(newMessage);
+      $messageContainer.append($msgElement);
+      $messageInput.value = "";
     })
     .catch((err) => {
-      console.log(err.message);
+      console.log(err);
     });
 }
