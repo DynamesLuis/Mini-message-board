@@ -3,16 +3,18 @@ const $messageForm = document.querySelector(".chat-form");
 const $messageInput = document.querySelector(".chat-form #text-input");
 const $messageContainer = document.querySelector(".messages-container");
 const $formError = document.querySelector(".form-error-chat");
+const $sendBtn = document.querySelector(".send-btn");
 
 $messageForm.addEventListener("submit", (e) => {
   e.preventDefault();
-
+ 
   const data = new FormData(e.currentTarget);
   const jsonString = JSON.stringify({ text: data.get("text") });
   saveMessage(jsonString);
 });
 
 function saveMessage(messageData) {
+  $sendBtn.disabled = true;
   cleanErrorMsg();
 
   fetch("/messages", {
@@ -40,6 +42,9 @@ function saveMessage(messageData) {
     .catch((err) => {
       $formError.textContent = err.message;
       $formError.classList.remove("hidden");
+    })
+    .finally(() => {
+      $sendBtn.disabled = false;
     });
 }
 

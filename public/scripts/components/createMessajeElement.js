@@ -18,7 +18,6 @@ export function createMessageElement(message) {
   const $messageDate = document.createElement("p");
   $messageDate.classList.add("message-date");
 
-  console.log(typeof message.added)
   $messageDate.textContent = formatMessageDate(message.added);
 
   const $messageText = document.createElement("p");
