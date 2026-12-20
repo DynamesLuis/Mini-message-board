@@ -2,6 +2,7 @@ import { createMessageElement } from "./components/createMessajeElement.js";
 const $messageForm = document.querySelector(".chat-form");
 const $messageInput = document.querySelector(".chat-form #text-input");
 const $messageContainer = document.querySelector(".messages-container");
+const $formError = document.querySelector(".form-error-chat");
 
 $messageForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -12,6 +13,8 @@ $messageForm.addEventListener("submit", (e) => {
 });
 
 function saveMessage(messageData) {
+  cleanErrorMsg();
+
   fetch("/messages", {
     method: "POST",
     body: messageData,
@@ -35,6 +38,12 @@ function saveMessage(messageData) {
       $messageInput.value = "";
     })
     .catch((err) => {
-      console.log(err);
+      $formError.textContent = err.message;
+      $formError.classList.remove("hidden");
     });
+}
+
+function cleanErrorMsg() {
+  $formError.textContent = "";
+  $formError.classList.add("hidden");
 }

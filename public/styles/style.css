@@ -510,11 +510,38 @@ main h1 {
 
 .form-container {
   padding: 15px 20px;
-
   flex-shrink: 0;
-
+  position: relative;
   border-top: 1px solid var(--main-border);
   background: var(--background);
+}
+
+.form-error-chat {
+  position: absolute;
+  bottom: 90%;
+  left: 20px;
+
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+
+  padding: 10px 14px;
+
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+
+  box-shadow: 0 3px 10px rgb(0 0 0 / 8%);
+  z-index: 10;
+}
+
+.form-error-chat.hidden {
+  display: none;
 }
 
 .form-container form {
@@ -587,9 +614,7 @@ main h1 {
   height: 21px;
 }
 
-/* ==============================
-   SCROLLBAR
-============================== */
+/*scrollbar*/
 
 .messages-container,
 .chats-availables-wrapper {
@@ -608,9 +633,7 @@ main h1 {
   border-radius: 10px;
 }
 
-/* ==============================
-   RESPONSIVE
-============================== */
+/*Responsive*/
 
 @media (max-width: 700px) {
   main {
