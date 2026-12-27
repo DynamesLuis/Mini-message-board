@@ -2,16 +2,21 @@ import { createMessageElement } from "./components/createMessajeElement.js";
 const $messageForm = document.querySelector(".chat-form");
 const $messageInput = document.querySelector(".chat-form #text-input");
 const $messageContainer = document.querySelector(".messages-container");
+const $formError = document.querySelector(".form-error-chat");
+const $sendBtn = document.querySelector(".send-btn");
 
 $messageForm.addEventListener("submit", (e) => {
   e.preventDefault();
-
+ 
   const data = new FormData(e.currentTarget);
   const jsonString = JSON.stringify({ text: data.get("text") });
   saveMessage(jsonString);
 });
 
 function saveMessage(messageData) {
+  $sendBtn.disabled = true;
+  cleanErrorMsg();
+
   fetch("/messages", {
     method: "POST",
     body: messageData,
@@ -35,6 +40,15 @@ function saveMessage(messageData) {
       $messageInput.value = "";
     })
     .catch((err) => {
-      console.log(err);
+      $formError.textContent = err.message;
+      $formError.classList.remove("hidden");
+    })
+    .finally(() => {
+      $sendBtn.disabled = false;
     });
+}
+
+function cleanErrorMsg() {
+  $formError.textContent = "";
+  $formError.classList.add("hidden");
 }

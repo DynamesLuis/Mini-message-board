@@ -12,6 +12,10 @@ const createMessage = (text, userId) => {
     throw new Error("Text must not be empty");
   }
 
+  if (text.trim().length > 500) {
+    throw new Error("Text must not exceed 500 characters");
+  }
+
   if (typeof userId !== "string") {
     throw new Error("UserId must be a string");
   }

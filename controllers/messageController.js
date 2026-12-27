@@ -6,13 +6,16 @@ function createNewMessage(req, res) {
   try {
     const message = createMessage(text, userI);
     const newMessage = { ...message, username: req.user.username };
-    res.status(201).json({ message: "Message created", newMessage: newMessage });
+    res
+      .status(201)
+      .json({ message: "Message created", newMessage: newMessage });
   } catch (error) {
     switch (error.message) {
       case "Text must be a string":
       case "Text must not be empty":
       case "UserId must be a string":
       case "UserId must not be empty":
+      case "Text must not exceed 500 characters":
         res.status(400).json({ message: error.message });
         break;
       case "User not found":

@@ -20,7 +20,9 @@ function saveSession(userData) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message);
+        const error = new Error(data.message);
+        error.isHttpError = true;
+        throw error;
       }
 
       return data;
@@ -29,6 +31,11 @@ function saveSession(userData) {
       window.location.replace("/chat");
     })
     .catch((err) => {
-      $errormsg.textContent = err.message;
+      if (err.isHttpError) {
+        $errormsg.textContent = err.message;
+      } else {
+        $errormsg.textContent =
+          "Unable to connect to the server. Please try again.";
+      }
     });
 }
