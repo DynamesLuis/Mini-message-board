@@ -42,7 +42,18 @@ const createMessage = (text, userId) => {
 
 const getAllMessages = () => structuredClone(messages);
 
+const getMessagesAfterId = (lastMessageId) => {
+  const protectedMessages = getAllMessages();
+  const index = protectedMessages.findIndex((msg) => msg.id === lastMessageId);
+  if (index === -1) {
+    throw new Error("lastMessageId does not exist");
+  }
+
+  return protectedMessages.slice(index + 1);
+};
+
 module.exports = {
   createMessage,
   getAllMessages,
+  getMessagesAfterId,
 };
