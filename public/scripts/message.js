@@ -2,12 +2,15 @@ import { createMessageElement } from "./components/createMessajeElement.js";
 const $messageForm = document.querySelector(".chat-form");
 const $messageInput = document.querySelector(".chat-form #text-input");
 const $messageContainer = document.querySelector(".messages-container");
+const $main = document.querySelector("main");
 const $formError = document.querySelector(".form-error-chat");
 const $sendBtn = document.querySelector(".send-btn");
 
+let lastMessageId = $main.dataset.lastMessageId || null;
+
 $messageForm.addEventListener("submit", (e) => {
   e.preventDefault();
- 
+
   const data = new FormData(e.currentTarget);
   const jsonString = JSON.stringify({ text: data.get("text") });
   saveMessage(jsonString);
@@ -52,3 +55,38 @@ function cleanErrorMsg() {
   $formError.textContent = "";
   $formError.classList.add("hidden");
 }
+
+function getNewMessages() {
+  const url =
+    lastMessageId === null
+      ? "/messages"
+      : `/messages?lastMessageId=${lastMessageId}`;
+  fetch(url)
+    .then(async (response) => {
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.message);
+      }
+      return data;
+    })
+    .then((data) => {
+      const messages = data.messages;
+      messages.forEach((message) => {
+        const $messageSend = $messageContainer.querySelector(
+          `[data-message-id="${message.id}"]`,
+        );
+        if (!$messageSend) {
+          const $msgElement = createMessageElement(message);
+          $messageContainer.append($msgElement);
+        }
+      });
+      if (messages.length > 0) {
+        lastMessageId = messages.at(-1).id;
+      }
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+}
+
+setInterval(getNewMessages, 3000);

@@ -4,7 +4,7 @@
         <script type="module" src="/scripts/message.js" defer></script>
     </head>
     <body>
-        <main data-current-user="<%= currentUser %>">
+        <main data-current-user="<%= currentUser %>" <% if (messages && messages.length > 0) { %>data-last-Message-Id="<%= messages.at(-1).id %>"<% } %>>
             <h1>My messages chat</h1>
             <div class="chat-wrapper">
                 <div class="chats-availables-wrapper">

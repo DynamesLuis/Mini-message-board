@@ -8,6 +8,8 @@ export function createMessageElement(message) {
     "individual-message-container",
     `${message.username === currentUser ? "my-message" : "received-message"}`,
   );
+  $article.dataset.messageId = message.id;
+
   const $messageInfo = document.createElement("div");
   $messageInfo.classList.add("message-info");
 
