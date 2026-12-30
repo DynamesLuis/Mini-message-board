@@ -1,10 +1,15 @@
-const { createMessage } = require("../models/message");
+const {
+  createMessage,
+  getAllMessages,
+  getMessagesAfterId,
+} = require("../models/message");
+const { getUserById } = require("../models/user");
 
 function createNewMessage(req, res) {
   const { text } = req.body;
-  const userI = req.user.id;
+  const userId = req.user.id;
   try {
-    const message = createMessage(text, userI);
+    const message = createMessage(text, userId);
     const newMessage = { ...message, username: req.user.username };
     res
       .status(201)
@@ -28,6 +33,32 @@ function createNewMessage(req, res) {
   }
 }
 
+function getNewMessages(req, res) {
+  let messages;
+  const lastMessageId = req.query.lastMessageId;
+
+  try {
+    if (lastMessageId) {
+      messages = getMessagesAfterId(lastMessageId);
+    } else {
+      messages = getAllMessages();
+    }
+    messages = messages.map((message) => ({
+      ...message,
+      username: getUserById(message.userId).username,
+    }));
+
+    res.status(200).json({ messages });
+  } catch (error) {
+    if (error.message === "lastMessageId does not exist") {
+      res.status(404).json({ message: error.message });
+    } else {
+      res.status(500).json({ message: "Internal server error" });
+    }
+  }
+}
+
 module.exports = {
   createNewMessage,
+  getNewMessages
 };
