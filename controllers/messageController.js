@@ -7,9 +7,9 @@ const { getUserById } = require("../models/user");
 
 function createNewMessage(req, res) {
   const { text } = req.body;
-  const userI = req.user.id;
+  const userId = req.user.id;
   try {
-    const message = createMessage(text, userI);
+    const message = createMessage(text, userId);
     const newMessage = { ...message, username: req.user.username };
     res
       .status(201)
