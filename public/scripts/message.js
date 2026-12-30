@@ -1,11 +1,13 @@
 import { createMessageElement } from "./components/createMessajeElement.js";
+import { formatMessageDate } from "./utils/dateFormatter.js";
 const $messageForm = document.querySelector(".chat-form");
 const $messageInput = document.querySelector(".chat-form #text-input");
 const $messageContainer = document.querySelector(".messages-container");
 const $main = document.querySelector("main");
 const $formError = document.querySelector(".form-error-chat");
 const $sendBtn = document.querySelector(".send-btn");
-
+const $chatTime = document.querySelector(".chat-time");
+const $chatPreview = document.querySelector(".chat-preview");
 let lastMessageId = $main.dataset.lastMessageId || null;
 
 $messageForm.addEventListener("submit", (e) => {
@@ -41,6 +43,7 @@ function saveMessage(messageData) {
       const $msgElement = createMessageElement(newMessage);
       $messageContainer.append($msgElement);
       $messageInput.value = "";
+      updatePreviewChat(newMessage);
     })
     .catch((err) => {
       $formError.textContent = err.message;
@@ -81,12 +84,19 @@ function getNewMessages() {
         }
       });
       if (messages.length > 0) {
-        lastMessageId = messages.at(-1).id;
+        const lastMessage = messages.at(-1);
+        lastMessageId = lastMessage.id;
+        updatePreviewChat(lastMessage);
       }
     })
     .catch((err) => {
       console.log(err);
     });
+}
+
+function updatePreviewChat(message) {
+  $chatPreview.textContent = message.text;
+  $chatTime.textContent = formatMessageDate(message.added);
 }
 
 setInterval(getNewMessages, 3000);
